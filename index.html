@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>歡迎來到我們美食世界</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-light: #ffe4ec;
+      --pink: #ffb6c1;
+      --pink-deep: #ff69b4;
+      --pink-dark: #db7093;
+      --white: #fff5f7;
+      --shadow: rgba(255, 105, 180, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(165deg, #fff0f5 0%, #ffe4ec 30%, #ffd6e0 60%, #ffc8d4 100%);
+      position: relative;
+      overflow-x: hidden;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* 背景泡泡與愛心 */
+    .bg-decoration {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 182, 193, 0.3));
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .bubble:nth-child(1) { width: 60px; height: 60px; left: 10%; top: 15%; animation-delay: 0s; }
+    .bubble:nth-child(2) { width: 40px; height: 40px; left: 25%; top: 60%; animation-delay: 1.5s; }
+    .bubble:nth-child(3) { width: 80px; height: 80px; left: 60%; top: 20%; animation-delay: 3s; }
+    .bubble:nth-child(4) { width: 50px; height: 50px; left: 75%; top: 50%; animation-delay: 0.5s; }
+    .bubble:nth-child(5) { width: 35px; height: 35px; left: 85%; top: 80%; animation-delay: 2s; }
+    .bubble:nth-child(6) { width: 70px; height: 70px; left: 5%; top: 70%; animation-delay: 4s; }
+    .bubble:nth-child(7) { width: 45px; height: 45px; left: 45%; top: 85%; animation-delay: 1s; }
+    .bubble:nth-child(8) { width: 55px; height: 55px; left: 90%; top: 10%; animation-delay: 2.5s; }
+
+    .heart-bg {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.25;
+      animation: floatHeart 10s ease-in-out infinite;
+      color: var(--pink-deep);
+    }
+
+    .heart-bg:nth-child(9) { left: 15%; top: 25%; animation-delay: 0s; }
+    .heart-bg:nth-child(10) { left: 70%; top: 35%; animation-delay: 2s; font-size: 22px; }
+    .heart-bg:nth-child(11) { left: 35%; top: 75%; animation-delay: 1s; font-size: 20px; }
+    .heart-bg:nth-child(12) { left: 55%; top: 10%; animation-delay: 3s; }
+    .heart-bg:nth-child(13) { left: 8%; top: 50%; animation-delay: 1.5s; font-size: 24px; }
+    .heart-bg:nth-child(14) { left: 82%; top: 65%; animation-delay: 0.5s; }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(10px, -15px) scale(1.05); }
+      50% { transform: translate(-5px, 10px) scale(0.98); }
+      75% { transform: translate(15px, 5px) scale(1.02); }
+    }
+
+    @keyframes floatHeart {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.25; }
+      50% { transform: translate(-8px, -10px) rotate(10deg); opacity: 0.35; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--pink-dark);
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.8);
+      letter-spacing: 0.05em;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 2px solid rgba(255, 182, 193, 0.5);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px var(--shadow);
+    }
+
+    .card-image-wrap {
+      width: 100%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--pink-light);
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-info {
+      padding: 1rem;
+    }
+
+    .card-filename {
+      font-weight: 600;
+      color: var(--pink-dark);
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-time {
+      font-size: 0.85rem;
+      color: var(--pink-dark);
+      opacity: 0.85;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .heart-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.25rem;
+      font-size: 1.5rem;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .heart-btn:hover {
+      transform: scale(1.2);
+    }
+
+    .heart-btn:active {
+      transform: scale(1.35);
+    }
+
+    .heart-btn .icon {
+      color: var(--pink);
+      transition: color 0.2s ease;
+    }
+
+    .heart-btn.liked .icon {
+      color: var(--pink-deep);
+    }
+
+    .heart-count {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--pink-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-decoration">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <span class="heart-bg">♥</span>
+    <span class="heart-bg">♥</span>
+    <span class="heart-bg">♥</span>
+    <span class="heart-bg">♥</span>
+    <span class="heart-bg">♥</span>
+    <span class="heart-bg">♥</span>
+  </div>
+
+  <div class="container">
+    <h1>歡迎來到我們美食世界</h1>
+    <div class="gallery" id="gallery"></div>
+  </div>
+
+  <script>
+    const IMAGES = [
+      { file: '1.jpg', time: '2026-02-03 19:11' },
+      { file: '2.jpg', time: '2026-02-03 19:11' },
+      { file: '3.jpg', time: '2026-02-03 19:11' },
+      { file: '4.jpg', time: '2026-02-03 19:11' },
+      { file: '5.jpg', time: '2026-02-03 19:11' },
+      { file: '6.jpg', time: '2026-02-03 19:11' },
+      { file: '7.jpg', time: '2026-02-03 19:11' },
+      { file: '8.jpg', time: '2026-02-03 19:11' },
+      { file: '9.jpg', time: '2026-02-03 19:11' },
+      { file: '10.jpg', time: '2026-02-03 19:11' },
+      { file: '11.jpg', time: '2026-02-03 19:11' },
+      { file: '12.jpg', time: '2026-02-03 19:11' },
+      { file: '13.jpg', time: '2026-02-03 19:11' }
+    ];
+
+    const STORAGE_KEY = 'foodGalleryHearts';
+
+    function getCounts() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveCounts(counts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(counts));
+    }
+
+    const counts = getCounts();
+    const gallery = document.getElementById('gallery');
+
+    IMAGES.forEach(({ file, time }) => {
+      const count = counts[file] || 0;
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-image-wrap">
+          <img src="${file}" alt="${file}" loading="lazy" onerror="this.style.background='#ffb6c1';this.alt='無法載入圖片';">
+        </div>
+        <div class="card-info">
+          <div class="card-filename">${file}</div>
+          <div class="card-time">${time}</div>
+          <div class="card-actions">
+            <button type="button" class="heart-btn ${count > 0 ? 'liked' : ''}" data-file="${file}" aria-label="喜歡">
+              <span class="icon">♥</span>
+            </button>
+            <span class="heart-count" data-count="${file}">${count}</span>
+          </div>
+        </div>
+      `;
+      gallery.appendChild(card);
+    });
+
+    gallery.addEventListener('click', (e) => {
+      const btn = e.target.closest('.heart-btn');
+      if (!btn) return;
+      const file = btn.dataset.file;
+      const countsNow = getCounts();
+      countsNow[file] = (countsNow[file] || 0) + 1;
+      saveCounts(countsNow);
+      const countEl = document.querySelector(`[data-count="${file}"]`);
+      if (countEl) {
+        countEl.textContent = countsNow[file];
+        btn.classList.add('liked');
+      }
+    });
+  </script>
+</body>
+</html>
